@@ -52,7 +52,7 @@ function SearchResults() {
           description: "Exploring identity through conceptual fashion",
           type: "collection" as const,
           image: "/placeholder.svg?height=800&width=600",
-          href: "/collections?tab=sans-papiers",
+          href: "/collections/sans-papiers",
         },
         {
           id: "in-visible-riot",
@@ -60,7 +60,7 @@ function SearchResults() {
           description: "Reimagining resistance through wearable art",
           type: "collection" as const,
           image: "/placeholder.svg?height=800&width=600",
-          href: "/collections?tab=in-visible-riot",
+          href: "/collections/in-visible-riot",
         },
       ];
 

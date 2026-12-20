@@ -11,10 +11,12 @@ type ProductCardProduct = {
 
 export default function ProductCard({
   product,
+  index,
   priority = false,
   sizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw",
 }: {
   product: ProductCardProduct;
+  index?: number;
   priority?: boolean;
   sizes?: string;
 }) {
@@ -29,6 +31,11 @@ export default function ProductCard({
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
+        {typeof index === "number" && (
+          <span className="absolute top-3 left-3 text-[11px] tracking-label text-white/90 mix-blend-difference">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        )}
       </div>
       <div className="pt-3 flex items-start justify-between gap-2">
         <h3 className="text-sm font-medium leading-snug line-clamp-2">

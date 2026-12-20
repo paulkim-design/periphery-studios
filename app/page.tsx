@@ -6,7 +6,7 @@ import Newsletter from "@/components/newsletter";
 import ProductCard from "@/components/product-card";
 
 export default function Home() {
-  const allCollections = getAllCollections();
+  const collections = getAllCollections();
 
   const featuredProducts = getAllProducts()
     .slice(0, 4)
@@ -16,27 +16,6 @@ export default function Home() {
       price: product.price,
       images: product.images,
     }));
-
-  const collections = [
-    {
-      name: "All Collections",
-      description: "Explore our complete portfolio of artistic works",
-      image: "/images/collection/all-collections-cover.jpg",
-      href: "/collections",
-    },
-    {
-      name: "SANS PAPIERS",
-      description: "Exploring identity through conceptual fashion",
-      image: "/images/collection/sans-papiers/cover.jpg",
-      href: "/collections?tab=sans-papiers",
-    },
-    {
-      name: "in_visible(riot)",
-      description: "Reimagining resistance through wearable art",
-      image: "/images/collection/in-visible-riot/cover.jpg",
-      href: "/collections?tab=in-visible-riot",
-    },
-  ];
 
   return (
     <div>
@@ -97,6 +76,7 @@ export default function Home() {
               <ProductCard
                 key={product.id}
                 product={product}
+                index={index}
                 priority={index < 2}
               />
             ))}
@@ -119,36 +99,47 @@ export default function Home() {
 
       {/* Collections */}
       <section className="py-20 sm:py-28">
-        <div className="container mx-auto px-4 mb-10 sm:mb-14">
-          <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
-            Explore
-          </p>
-          <h2 className="font-serif text-2xl sm:text-3xl">Collections</h2>
+        <div className="container mx-auto px-4 mb-10 sm:mb-14 flex items-end justify-between">
+          <div>
+            <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
+              Explore
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl">Collections</h2>
+          </div>
+          <Link
+            href="/collections"
+            className="hidden sm:block text-xs uppercase tracking-label text-foreground/70 hover:text-oxide transition-colors"
+          >
+            View All →
+          </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full">
           {collections.map((collection) => (
             <Link
-              key={collection.name}
-              href={collection.href}
+              key={collection.id}
+              href={`/collections/${collection.slug}`}
               className="group block relative"
             >
-              <div className="relative h-[460px] sm:h-[560px] overflow-hidden">
+              <div className="relative h-[460px] sm:h-[620px] overflow-hidden">
                 <Image
-                  src={collection.image || "/placeholder.svg"}
+                  src={collection.heroImage || "/placeholder.svg"}
                   alt={collection.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/55 transition-colors duration-300 flex flex-col items-center justify-center p-6 text-center">
-                  <h3 className="font-serif text-white text-xl md:text-2xl mb-2">
+                  <p className="text-[11px] uppercase tracking-label text-white/70 mb-3">
+                    {collection.products.length} Pieces
+                  </p>
+                  <h3 className="font-serif text-white text-2xl md:text-3xl mb-3">
                     {collection.name}
                   </h3>
-                  <p className="text-white/80 text-sm hidden md:block max-w-[22ch]">
+                  <p className="text-white/80 text-sm max-w-[26ch] text-balance">
                     {collection.description}
                   </p>
-                  <span className="mt-5 text-[11px] uppercase tracking-label text-white/90 border-b border-white/50 pb-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Discover
+                  <span className="mt-5 text-[11px] uppercase tracking-label text-white border-b border-white/60 pb-0.5 group-hover:border-white transition-colors">
+                    View Collection
                   </span>
                 </div>
               </div>

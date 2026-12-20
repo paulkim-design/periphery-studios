@@ -67,7 +67,7 @@ export const collections: Record<string, Collection> = {
     name: "SANS PAPIERS",
     description: "Exploring identity through conceptual fashion",
     slug: "sans-papiers",
-    heroImage: "/images/collection/sans-papiers/hero.jpg",
+    heroImage: "/images/collection/sans-papiers/sp1.jpg",
     thumbnailImage: "/images/collection/sans-papiers/cover.jpg",
     products: [
       {
@@ -381,7 +381,7 @@ export const collections: Record<string, Collection> = {
     name: "in_visible(riot)",
     description: "Reimagining resistance through wearable art",
     slug: "in-visible-riot",
-    heroImage: "/images/collection/in-visible-riot/hero.jpg",
+    heroImage: "/images/collection/in-visible-riot/1U8A2156.jpg",
     thumbnailImage: "/images/collection/in-visible-riot/cover.jpg",
     products: [
       {

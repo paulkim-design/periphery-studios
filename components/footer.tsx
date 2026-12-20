@@ -7,8 +7,8 @@ export default function Footer() {
       links: [
         { name: "All Products", href: "/store" },
         { name: "Collections", href: "/collections" },
-        { name: "SANS PAPIERS", href: "/collections?tab=sans-papiers" },
-        { name: "in_visible(riot)", href: "/collections?tab=in-visible-riot" },
+        { name: "SANS PAPIERS", href: "/collections/sans-papiers" },
+        { name: "in_visible(riot)", href: "/collections/in-visible-riot" },
       ],
     },
     {

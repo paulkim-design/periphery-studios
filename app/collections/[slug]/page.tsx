@@ -1,93 +1,115 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import ProductCard from "@/components/product-card";
+import { getAllCollections, getCollectionBySlug } from "@/data/collections";
 
-const collections = {
-  "sans-papiers": {
-    title: "SANS PAPIERS",
-    description: "Exploring identity and documentation through fashion",
-    products: [
-      {
-        id: "sp1",
-        name: "SANS PAPIERS 01",
-        price: 890,
-        image: "/collections/sans-papiers/sp1.jpg",
-      },
-      {
-        id: "sp2",
-        name: "SANS PAPIERS 02",
-        price: 790,
-        image: "/collections/sans-papiers/sp2.jpg",
-      },
-    ],
-  },
-  "in-visible-riot": {
-    title: "in_visible(riot)",
-    description: "Merging visibility and resistance in contemporary clothing",
-    products: [
-      {
-        id: "ir1",
-        name: "in_visible(riot) 01",
-        price: 950,
-        image: "/collections/in-visible-riot/ir1.jpg",
-      },
-      {
-        id: "ir2",
-        name: "in_visible(riot) 02",
-        price: 850,
-        image: "/collections/in-visible-riot/ir2.jpg",
-      },
-    ],
-  },
-};
+export function generateStaticParams() {
+  return getAllCollections().map((collection) => ({ slug: collection.slug }));
+}
 
-export default function CollectionPage({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const collection = getCollectionBySlug(slug);
+  if (!collection) return {};
+
+  return {
+    title: `${collection.name} — Periphery Studios`,
+    description: collection.description,
+    openGraph: {
+      title: collection.name,
+      description: collection.description,
+      images: collection.heroImage ? [collection.heroImage] : undefined,
+    },
+  };
+}
+
+export default async function CollectionPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
 }) {
-  const collection = collections[params.slug as keyof typeof collections];
+  const { slug } = await params;
+  const collection = getCollectionBySlug(slug);
 
   if (!collection) {
     notFound();
   }
 
-  return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="mb-12 text-center">
-        <h1 className="text-3xl font-bold mb-4">{collection.title}</h1>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          {collection.description}
-        </p>
-      </div>
+  const otherCollection = getAllCollections().find((c) => c.slug !== slug);
 
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 w-full">
-        {collection.products.map((product) => (
-          <Link
-            key={product.id}
-            href={`/products/${product.id}`}
-            className="group block"
-          >
-            <div className="bg-white">
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src={product.image || "/placeholder.svg"}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-2 sm:p-4">
-                <h3 className="text-xs sm:text-sm font-medium">
-                  {product.name}
-                </h3>
-                <p className="mt-1 text-xs sm:text-sm text-gray-500">
-                  €{product.price}
-                </p>
-              </div>
-            </div>
+  return (
+    <div>
+      {/* Collection hero */}
+      <section className="relative h-[56vh] min-h-[380px] bg-primary text-primary-foreground">
+        <Image
+          src={collection.heroImage || "/placeholder.svg"}
+          alt={collection.name}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
+        <div className="relative h-full flex flex-col items-center justify-end text-center px-4 pb-12">
+          <p className="text-xs uppercase tracking-label text-white/70 mb-4">
+            Collection — {collection.products.length} Pieces
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl mb-4">
+            {collection.name}
+          </h1>
+          <p className="text-sm sm:text-base text-white/80 max-w-md text-balance">
+            {collection.description}
+          </p>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-10 sm:py-14">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+          <Link href="/" className="hover:text-foreground">
+            Home
           </Link>
-        ))}
+          <ChevronRight className="h-3 w-3" />
+          <Link href="/collections" className="hover:text-foreground">
+            Collections
+          </Link>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-foreground">{collection.name}</span>
+        </nav>
+
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 w-full">
+          {collection.products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              index={index}
+              priority={index < 4}
+            />
+          ))}
+        </div>
+
+        {otherCollection && (
+          <div className="mt-16 sm:mt-20 pt-10 border-t border-border text-center">
+            <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
+              Also Explore
+            </p>
+            <Link
+              href={`/collections/${otherCollection.slug}`}
+              className="font-serif text-2xl hover:text-oxide transition-colors"
+            >
+              {otherCollection.name} →
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
