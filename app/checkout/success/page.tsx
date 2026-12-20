@@ -9,9 +9,9 @@ export default function CheckoutSuccessPage() {
       <CartClearer />
 
       <div className="max-w-md mx-auto">
-        <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-6" />
-        <h1 className="text-3xl font-bold mb-4">Order Confirmed</h1>
-        <p className="text-gray-600 mb-8">
+        <CheckCircle className="h-16 w-16 text-oxide mx-auto mb-6" />
+        <h1 className="font-serif text-3xl mb-4">Order Confirmed</h1>
+        <p className="text-muted-foreground mb-8">
           Thank you for your purchase! We've sent a confirmation email with your
           order details.
         </p>

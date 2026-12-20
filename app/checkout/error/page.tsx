@@ -21,9 +21,9 @@ export default function CheckoutErrorPage() {
   return (
     <div className="container mx-auto px-4 py-16 text-center">
       <div className="max-w-md mx-auto">
-        <AlertCircle className="h-16 w-16 text-red-500 mx-auto mb-6" />
-        <h1 className="text-3xl font-bold mb-4">Checkout Failed</h1>
-        <p className="text-gray-600 mb-8">
+        <AlertCircle className="h-16 w-16 text-destructive mx-auto mb-6" />
+        <h1 className="font-serif text-3xl mb-4">Checkout Failed</h1>
+        <p className="text-muted-foreground mb-8">
           There was a problem processing your order. Please try again or contact
           support.
         </p>

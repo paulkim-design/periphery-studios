@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getAllProducts, getProductById } from "@/data/collections";
+import ProductCard from "@/components/product-card";
 
 // Products to feature in the store (choose which ones to display)
 const featuredProductIds = [
@@ -84,7 +83,7 @@ export default function Store() {
   if (!isMounted) {
     return (
       <div className="container mx-auto px-4 py-8 sm:py-12">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">Shop</h1>
+        <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">Shop</h1>
         <div className="h-screen"></div>
       </div>
     );
@@ -92,10 +91,13 @@ export default function Store() {
 
   return (
     <div className="container mx-auto px-4 py-8 sm:py-12">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">Shop</h1>
+      <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
+        The Store
+      </p>
+      <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">Shop</h1>
 
       <Tabs defaultValue="all" className="mb-8 sm:mb-12">
-        <div className="sticky top-16 z-10 bg-white pb-3 -mx-4 px-4 pt-2">
+        <div className="sticky top-16 z-10 bg-background/95 backdrop-blur pb-3 -mx-4 px-4 pt-2">
           <div className="overflow-x-auto">
             <TabsList className="inline-flex w-auto min-w-full sm:grid sm:w-full sm:max-w-md sm:grid-cols-4">
               <TabsTrigger value="all">All</TabsTrigger>
@@ -105,11 +107,11 @@ export default function Store() {
             </TabsList>
           </div>
           {/* Shadow for visual separation */}
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-border"></div>
         </div>
 
         <TabsContent value="all" className="mt-6 sm:mt-8">
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 w-full">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 w-full">
             {storeProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -117,7 +119,7 @@ export default function Store() {
         </TabsContent>
 
         <TabsContent value="jackets" className="mt-6 sm:mt-8">
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 w-full">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 w-full">
             {storeProducts
               .filter((product) => product.category === "jackets")
               .map((product) => (
@@ -127,7 +129,7 @@ export default function Store() {
         </TabsContent>
 
         <TabsContent value="tops" className="mt-6 sm:mt-8">
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 w-full">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 w-full">
             {storeProducts
               .filter((product) => product.category === "tops")
               .map((product) => (
@@ -137,7 +139,7 @@ export default function Store() {
         </TabsContent>
 
         <TabsContent value="pants" className="mt-6 sm:mt-8">
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 w-full">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 w-full">
             {storeProducts
               .filter((product) => product.category === "pants")
               .map((product) => (
@@ -147,30 +149,5 @@ export default function Store() {
         </TabsContent>
       </Tabs>
     </div>
-  );
-}
-
-function ProductCard({ product }: { product: any }) {
-  return (
-    <Link href={`/products/${product.id}`} className="group block">
-      <div className="bg-white">
-        <div className="relative aspect-[3/4] overflow-hidden">
-          <Image
-            src={product.images?.[0] || "/placeholder.svg"}
-            alt={product.name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-        <div className="p-2 sm:p-4">
-          <h3 className="text-xs sm:text-sm font-medium line-clamp-2">
-            {product.name}
-          </h3>
-          <p className="mt-1 text-xs sm:text-sm text-gray-500">
-            €{product.price}
-          </p>
-        </div>
-      </div>
-    </Link>
   );
 }

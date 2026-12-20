@@ -37,11 +37,11 @@ export default function Header({ className }: { className?: string }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white transition-shadow ${
-        scrolled ? "shadow-md" : ""
+      className={`sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur transition-shadow ${
+        scrolled ? "shadow-sm" : ""
       }`}
     >
-      <div className="container mx-auto px-2 py-2">
+      <div className="container mx-auto px-4 py-3 sm:py-4">
         <div className="relative flex justify-center">
           <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center">
             {/* Mobile Menu */}
@@ -52,16 +52,19 @@ export default function Header({ className }: { className?: string }) {
                     <Menu className="h-5 w-5" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-[250px] sm:w-[300px]">
-                  <nav className="flex flex-col space-y-4 mt-8">
+                <SheetContent
+                  side="left"
+                  className="w-[250px] sm:w-[300px] bg-background"
+                >
+                  <nav className="flex flex-col space-y-6 mt-10">
                     {navItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
-                        className={`text-lg font-medium ${
+                        className={`text-sm uppercase tracking-label ${
                           pathname === item.href
-                            ? "text-black"
-                            : "text-gray-600 hover:text-black"
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         {item.name}
@@ -73,18 +76,25 @@ export default function Header({ className }: { className?: string }) {
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-6">
+            <nav className="hidden lg:flex items-center space-x-8">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`text-sm font-medium ${
+                  className={`group relative text-xs uppercase tracking-label pb-1 ${
                     pathname === item.href
-                      ? "text-black"
-                      : "text-gray-600 hover:text-black"
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {item.name}
+                  <span
+                    className={`absolute inset-x-0 -bottom-[1px] h-px bg-foreground origin-left transition-transform duration-300 ${
+                      pathname === item.href
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </Link>
               ))}
             </nav>
@@ -93,7 +103,7 @@ export default function Header({ className }: { className?: string }) {
           {/* Logo - centered on mobile, left-aligned on desktop */}
           <div className="z-10">
             <Link href="/" className="text-center">
-              <h1 className="font-bold whitespace-nowrap text-2xl sm:text-3xl lg:text-4xl">
+              <h1 className="font-serif whitespace-nowrap text-xl sm:text-2xl lg:text-[1.75rem] tracking-wide">
                 Periphery Studios
               </h1>
             </Link>
@@ -119,7 +129,7 @@ export default function Header({ className }: { className?: string }) {
                 >
                   <ShoppingBag className="h-5 w-5" />
                   {items.length > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 bg-oxide text-oxide-foreground text-[10px] rounded-full h-5 w-5 flex items-center justify-center">
                       {items.length}
                     </span>
                   )}

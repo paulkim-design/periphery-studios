@@ -29,35 +29,38 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="py-20 bg-white border-t border-gray-100 mb-16">
+    <section className="py-20 sm:py-24 border-t border-border">
       <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3">
-            Subscribe to Our Newsletter
+        <div className="max-w-xl mx-auto text-center">
+          <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
+            Stay Close
+          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-4">
+            Join the Studio List
           </h2>
-          <p className="text-gray-600 mb-8">
+          <p className="text-muted-foreground mb-9 text-sm sm:text-base">
             Be the first to know about new collections, exclusive offers and
             studio insights.
           </p>
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
+            className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
           >
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email address"
-              className={`flex-grow px-4 py-2 border ${
-                status === "error" ? "border-red-300" : "border-gray-300"
-              } focus:outline-none focus:ring-1 focus:ring-black`}
+              className={`flex-grow px-4 py-3 bg-transparent border text-sm ${
+                status === "error" ? "border-destructive" : "border-input"
+              } focus:outline-none focus:ring-1 focus:ring-ring`}
               disabled={status === "loading" || status === "success"}
             />
             <Button
               type="submit"
               disabled={status === "loading" || status === "success"}
-              className="bg-black hover:bg-gray-800 text-white px-6 py-2 transition duration-200"
+              className="sm:px-8"
             >
               {status === "loading" ? "Subscribing..." : "Subscribe"}
             </Button>
@@ -66,14 +69,14 @@ export default function Newsletter() {
           {message && (
             <p
               className={`mt-4 text-sm ${
-                status === "error" ? "text-red-500" : "text-green-600"
+                status === "error" ? "text-destructive" : "text-oxide"
               }`}
             >
               {message}
             </p>
           )}
 
-          <p className="mt-6 text-xs text-gray-500">
+          <p className="mt-6 text-xs text-muted-foreground">
             By subscribing, you agree to our Privacy Policy and consent to
             receive updates from Periphery Studios.
           </p>

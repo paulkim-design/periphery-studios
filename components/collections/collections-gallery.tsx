@@ -151,7 +151,7 @@ export default function CollectionsPage() {
   if (!isMounted) {
     return (
       <div className="container mx-auto px-4 py-8 sm:py-12">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">
+        <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">
           Collections
         </h1>
         <div className="h-screen"></div>
@@ -160,7 +160,10 @@ export default function CollectionsPage() {
   }
   return (
     <div className="container mx-auto px-4 py-8 sm:py-12">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">
+      <p className="text-xs uppercase tracking-label text-muted-foreground mb-3">
+        Explore
+      </p>
+      <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">
         Collections
       </h1>
 
@@ -173,7 +176,7 @@ export default function CollectionsPage() {
         }}
       >
         {/* Tabs with better visibility - fixed position with padding */}
-        <div className="sticky top-16 z-10 bg-white pb-3 -mx-4 px-4 pt-2">
+        <div className="sticky top-16 z-10 bg-background/95 backdrop-blur pb-3 -mx-4 px-4 pt-2">
           <div className="overflow-x-auto">
             <TabsList className="inline-flex w-auto min-w-full sm:grid sm:w-full sm:max-w-md sm:grid-cols-3">
               <TabsTrigger value="all">All Collections</TabsTrigger>
@@ -184,7 +187,7 @@ export default function CollectionsPage() {
             </TabsList>
           </div>
           {/* Subtle shadow for visual separation */}
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-border"></div>
         </div>
 
         <TabsContent value="all" className="mt-6 sm:mt-8">

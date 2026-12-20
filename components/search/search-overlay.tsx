@@ -49,12 +49,12 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute left-0 right-0 top-full bg-white p-4 border-b border-gray-200 shadow-lg z-50">
+    <div className="absolute left-0 right-0 top-full bg-background p-4 border-b border-border shadow-lg z-50">
       <form
         onSubmit={handleSearch}
         className="flex items-center gap-2 max-w-2xl mx-auto"
       >
-        <Search className="h-5 w-5 text-gray-500 flex-shrink-0" />
+        <Search className="h-5 w-5 text-muted-foreground flex-shrink-0" />
         <Input
           ref={searchInputRef}
           type="text"

@@ -83,22 +83,24 @@ function SearchResults() {
   }, [query]);
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Search Results for "{query}"</h1>
+    <div className="container mx-auto px-4 py-8 sm:py-12">
+      <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">
+        Search Results for "{query}"
+      </h1>
 
       {loading ? (
         <div className="flex justify-center items-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-black"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-foreground"></div>
         </div>
       ) : results.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
           {results.map((result) => (
             <Link
               href={result.href}
               key={`${result.type}-${result.id}`}
               className="group"
             >
-              <div className="relative aspect-[3/4] overflow-hidden mb-3">
+              <div className="relative aspect-[3/4] overflow-hidden mb-3 bg-secondary">
                 <Image
                   src={result.image}
                   alt={result.name}
@@ -106,17 +108,19 @@ function SearchResults() {
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 {result.type === "collection" && (
-                  <div className="absolute top-2 right-2 bg-black text-white px-2 py-1 text-xs">
+                  <div className="absolute top-2 right-2 bg-primary text-primary-foreground px-2 py-1 text-xs uppercase tracking-label">
                     Collection
                   </div>
                 )}
               </div>
-              <h2 className="font-medium">{result.name}</h2>
+              <h2 className="font-medium text-sm">{result.name}</h2>
               {result.type === "product" && (
-                <p className="text-sm text-gray-700">€{result.price}</p>
+                <p className="text-sm text-muted-foreground">
+                  €{result.price}
+                </p>
               )}
               {result.type === "collection" && result.description && (
-                <p className="text-sm text-gray-600 line-clamp-2 mt-1">
+                <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
                   {result.description}
                 </p>
               )}
@@ -125,18 +129,18 @@ function SearchResults() {
         </div>
       ) : (
         <div className="text-center py-16">
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-muted-foreground">
             No results found for "{query}"
           </p>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-muted-foreground">
             Try different keywords or check out our collections
           </p>
           <div className="mt-6">
-            <Link href="/collections" className="text-black underline">
+            <Link href="/collections" className="text-foreground underline hover:text-oxide">
               Browse Collections
             </Link>
-            <span className="mx-3">•</span>
-            <Link href="/store" className="text-black underline">
+            <span className="mx-3 text-muted-foreground">•</span>
+            <Link href="/store" className="text-foreground underline hover:text-oxide">
               View Store
             </Link>
           </div>
@@ -148,10 +152,12 @@ function SearchResults() {
 
 function SearchLoading() {
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Search Results</h1>
+    <div className="container mx-auto px-4 py-8 sm:py-12">
+      <h1 className="font-serif text-2xl sm:text-3xl mb-6 sm:mb-8">
+        Search Results
+      </h1>
       <div className="flex justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-black"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-foreground"></div>
       </div>
     </div>
   );

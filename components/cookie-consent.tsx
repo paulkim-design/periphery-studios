@@ -80,11 +80,11 @@ export default function CookieConsent() {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 md:p-6 z-50 shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 md:p-6 z-50 shadow-lg">
         <div className="container mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex-1">
             <h3 className="font-medium text-base">Cookie Settings</h3>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               This website uses cookies to enhance your experience. Essential
               cookies are necessary for the website to function properly.
               <Link href="/privacy" className="underline ml-1">
@@ -109,7 +109,6 @@ export default function CookieConsent() {
             </Button>
             <Button
               size="sm"
-              className="bg-black text-white hover:bg-gray-800"
               onClick={handleAcceptAll}
             >
               Accept All
@@ -140,7 +139,7 @@ export default function CookieConsent() {
                 <Label htmlFor="essential" className="font-medium">
                   Essential Cookies
                 </Label>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   These cookies are necessary for the website to function
                   properly and cannot be switched off.
                 </p>
@@ -162,7 +161,7 @@ export default function CookieConsent() {
                 <Label htmlFor="analytics" className="font-medium">
                   Analytics Cookies
                 </Label>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   These cookies allow us to count visits and traffic sources so
                   we can measure and improve site performance.
                 </p>
@@ -184,7 +183,7 @@ export default function CookieConsent() {
                 <Label htmlFor="marketing" className="font-medium">
                   Marketing Cookies
                 </Label>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   These cookies enable personalized advertising and social media
                   features.
                 </p>
@@ -202,7 +201,6 @@ export default function CookieConsent() {
             </Button>
             <Button
               type="button"
-              className="bg-black text-white hover:bg-gray-800"
               onClick={handleSavePreferences}
             >
               Save Preferences
