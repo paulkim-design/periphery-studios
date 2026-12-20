@@ -30,7 +30,7 @@ export default function CollectionsPage() {
           <Link
             key={collection.id}
             href={`/collections/${collection.slug}`}
-            className="group relative block h-[70vh] min-h-[460px]"
+            className="group relative block h-[70vh] min-h-[460px] overflow-hidden"
           >
             <Image
               src={collection.heroImage || "/placeholder.svg"}
