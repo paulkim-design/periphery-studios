@@ -18,7 +18,7 @@ export default function AboutPage() {
         </div>
 
         <div className="prose max-w-none">
-          <h2 className="text-2xl font-bold mb-4">Our Story</h2>
+          <h2 className="font-serif text-2xl mb-4">Our Story</h2>
           <p className="mb-6">
             Founded in 2010, our brand has been at the forefront of contemporary
             fashion, blending innovative design with exceptional craftsmanship.
@@ -27,7 +27,7 @@ export default function AboutPage() {
             to quality and sustainability.
           </p>
 
-          <h2 className="text-2xl font-bold mb-4">Our Philosophy</h2>
+          <h2 className="font-serif text-2xl mb-4">Our Philosophy</h2>
           <p className="mb-6">
             We believe in creating timeless pieces that transcend seasonal
             trends. Each garment is designed with purpose and precision, using
@@ -36,7 +36,7 @@ export default function AboutPage() {
             resulting in clothing that is both practical and distinctive.
           </p>
 
-          <h2 className="text-2xl font-bold mb-4">Sustainability Commitment</h2>
+          <h2 className="font-serif text-2xl mb-4">Sustainability Commitment</h2>
           <p className="mb-6">
             Environmental responsibility is central to our ethos. We
             continuously strive to minimize our ecological footprint by
@@ -67,7 +67,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold mb-4">Craftsmanship</h2>
+          <h2 className="font-serif text-2xl mb-4">Craftsmanship</h2>
           <p>
             Every piece in our collection undergoes rigorous quality control to
             ensure exceptional standards. Our team of skilled artisans combines
